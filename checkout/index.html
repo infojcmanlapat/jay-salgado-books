@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout | Jay Salgado — The Philippines Relocation &amp; Marriage Playbook</title>
-<meta name="description" content="Checkout.">
+<meta name="description" content="Pay by QR (GCash, Maya, BPI or PayPal) and complete your Jay Salgado ebook order.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://infojcmanlapat.github.io/jay-salgado-books/checkout/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Jay Salgado — The Philippines Relocation &amp; Marriage Playbook"><meta property="og:title" content="Checkout | Jay Salgado — The Philippines Relocation &amp; Marriage Playbook"><meta property="og:description" content="Checkout."><meta property="og:url" content="https://infojcmanlapat.github.io/jay-salgado-books/checkout/"><meta property="og:image" content="https://infojcmanlapat.github.io/jay-salgado-books/img/og.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jay Salgado — The Philippines Relocation &amp; Marriage Playbook"><meta property="og:title" content="Checkout | Jay Salgado — The Philippines Relocation &amp; Marriage Playbook"><meta property="og:description" content="Pay by QR (GCash, Maya, BPI or PayPal) and complete your Jay Salgado ebook order."><meta property="og:url" content="https://infojcmanlapat.github.io/jay-salgado-books/checkout/"><meta property="og:image" content="https://infojcmanlapat.github.io/jay-salgado-books/img/og.jpg">
 <meta name="theme-color" content="#001449">
 <link rel="icon" href="/jay-salgado-books/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/jay-salgado-books/apple-touch-icon.png">
 <link rel="preload" href="/jay-salgado-books/fonts/BarlowCondensed-ExtraBoldItalic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/jay-salgado-books/style.css?v=da29d59f">
+<link rel="stylesheet" href="/jay-salgado-books/style.css?v=07be42f4">
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,14 +26,53 @@
 <main id="main">
 <div class="wrap page"><h1 class="hf">Checkout</h1>
 <div class="co" id="checkoutpage"><div>
-<section class="paybox" aria-labelledby="payh"><h2 class="hf" id="payh">Payment</h2>
-<p class="paylead">Preview checkout. Payment options (for example QR payment by GCash, Maya, BPI or PayPal, as on the Mansa Realty store) will be added here once payment and the order email are set up. No payment is taken on this preview.</p>
-<div class="qr-ph"><strong>Payment options coming soon</strong><p>This preview does not accept orders or payments yet.</p></div></section>
-<section class="paybox"><h2 class="hf">Your details</h2>
-<form id="coform" novalidate><div class="fld"><label for="nm">Full name</label><input id="nm" name="name" autocomplete="name"></div>
-<div class="fld"><label for="em">Email (for your download link)</label><input id="em" name="email" type="email" autocomplete="email"></div>
-<button class="btn btn-gold" type="submit" disabled aria-disabled="true">Place order (coming soon)</button></form></section>
-</div><aside class="summary" aria-labelledby="sh"><h2 class="hf" id="sh">Order summary</h2><div id="cosummary"></div></aside></div></div>
+<section class="paybox" aria-labelledby="payh">
+<h2 class="hf" id="payh">Pay by QR</h2>
+<p class="paylead">Pay by QR (GCash, Maya, BPI or PayPal). Scan the code with your chosen app and send the exact amount. If you are paying on this phone, save the QR first, then upload it in your app, or tap Open in PayPal.</p>
+<div class="paymethods" role="tablist" aria-label="Payment method"><button type="button" class="paymethod" role="tab" id="tab-gcash" aria-selected="true" aria-controls="payqr" data-method="gcash" data-label="GCash" data-qr="/jay-salgado-books/img/gcash-qr.jpg" data-note="Transfer fees may apply." data-download="jay-salgado-gcash-qr.jpg" data-open-url="" data-open-label="">GCash</button><button type="button" class="paymethod" role="tab" id="tab-maya" aria-selected="false" aria-controls="payqr" data-method="maya" data-label="Maya" data-qr="/jay-salgado-books/img/maya-qr.jpg" data-note="Transfer fees may apply." data-download="jay-salgado-maya-qr.jpg" data-open-url="" data-open-label="">Maya</button><button type="button" class="paymethod" role="tab" id="tab-bpi" aria-selected="false" aria-controls="payqr" data-method="bpi" data-label="BPI" data-qr="/jay-salgado-books/img/bpi-qr.png" data-note="Transfer fees may apply." data-download="jay-salgado-bpi-qr.png" data-open-url="" data-open-label="">BPI</button><button type="button" class="paymethod" role="tab" id="tab-paypal" aria-selected="false" aria-controls="payqr" data-method="paypal" data-label="PayPal" data-qr="/jay-salgado-books/img/paypal-qr.png" data-note="Scan with the PayPal app. Good for buyers outside the Philippines." data-download="jay-salgado-paypal-qr.png" data-open-url="https://www.paypal.com/qrcodes/p2pqrc/JNJULPV8A9B8J" data-open-label="Open in PayPal">PayPal</button></div>
+<div class="paygrid">
+<div class="qrwrap"><img class="pay-qr" id="payqr" src="/jay-salgado-books/img/gcash-qr.jpg" alt="GCash QR code. Scan to pay. Transfer fees may apply." width="1032" height="1865"><div class="qr-actions"><a class="save-qr" id="saveqr" href="/jay-salgado-books/img/gcash-qr.jpg" download="jay-salgado-gcash-qr.jpg">Save QR</a><a class="open-pay" id="openpay" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in PayPal</a></div></div>
+<div class="payrows">
+<div class="payrow"><span>Amount to send</span><strong id="oamt">—</strong></div>
+<div class="payrow"><span>Order reference</span><strong class="ref" id="oref">—</strong></div>
+<p class="note">If you can, put the order reference in the payment note so we can match your payment.</p>
+<p class="note" id="paynote">Transfer fees may apply.</p>
+</div></div>
+</section>
+<form class="paybox" id="coform" method="POST" action="https://jay-salgado-orders.netlify.app/" enctype="multipart/form-data" autocomplete="on">
+<input type="hidden" name="form-name" value="jaysalgado-order">
+<input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off">
+<input type="hidden" name="_next" value="https://infojcmanlapat.github.io/jay-salgado-books/checkout/thanks/">
+<input type="hidden" name="order_reference" id="foref" value="">
+<input type="hidden" name="order_total" id="fotot" value="">
+<input type="hidden" name="order_items" id="foitems" value="">
+<input type="hidden" name="payment_method" id="fomethod" value="GCash">
+<h2 class="hf" style="font-size:26px;margin:6px 0 12px">Your details</h2>
+<p class="note" style="margin-top:0;margin-bottom:12px">We will use this email to send your download link after we confirm the payment.</p>
+<div class="fld"><label for="nm">Full name</label><input id="nm" name="name" type="text" autocomplete="name" required placeholder="Juan Dela Cruz"></div>
+<div class="fld"><label for="em">Email for your download link</label><input id="em" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+<div class="fld"><label for="em2">Confirm email</label><input id="em2" type="email" autocomplete="email" required placeholder="you@example.com"><p class="err" id="em2err" hidden>Emails don't match</p></div>
+<div class="fld"><label for="mob">Mobile number</label><input id="mob" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required placeholder="09XXXXXXXXX or +63 9XXXXXXXXX"><p class="note" style="margin-top:6px">Philippine numbers (09… or +63 9…) or an international number starting with +.</p><p class="err" id="moberr" hidden></p></div>
+<div class="giftbox">
+<label class="giftchk" for="isgift"><input id="isgift" name="is_gift" type="checkbox" value="Yes"> This is a gift</label>
+<p class="note" style="margin:6px 0 0">Tick this to send the ebook to someone else. We will email it to them, with you copied.</p>
+<div id="giftfields" hidden>
+<div class="fld"><label for="gnm">Recipient's name</label><input id="gnm" name="gift_recipient_name" type="text" autocomplete="off" maxlength="120" placeholder="Maria Santos" disabled></div>
+<div class="fld"><label for="gem">Recipient's email</label><input id="gem" name="gift_recipient_email" type="email" autocomplete="off" maxlength="200" placeholder="maria@example.com" disabled><p class="err" id="gemerr" hidden>Enter a valid email for the recipient</p></div>
+<div class="fld" style="margin-bottom:0"><label for="gmsg">Gift message (optional)</label><textarea id="gmsg" name="gift_message" rows="3" maxlength="400" placeholder="Write a short note for the recipient" disabled></textarea></div>
+</div></div>
+<div class="fld">
+<label for="slip">Upload your payment screenshot</label>
+<p class="note" style="margin-top:0;margin-bottom:8px">JPG, PNG or WebP, up to 5 MB.</p>
+<input id="slip" name="attachment" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+<div id="slipprev" class="slipprev" hidden></div>
+<p class="err" id="sliperr" hidden></p>
+</div>
+<p class="pricewarn" id="pricewarn" hidden>Checkout opens once prices are set. One or more items in your cart still show "Price coming soon", so Complete Order stays off for now.</p>
+<button class="btn btn-gold" type="submit" id="pay" disabled aria-describedby="payn" style="width:100%">Complete Order</button>
+<p class="note" id="payn">Complete Order stays off until your name, both emails (they must match), mobile number and payment screenshot are in. We will receive your order and the screenshot, and you will get your download link once the payment is verified.</p>
+<p class="ok" id="coMsg" role="status" hidden></p></form></div>
+<aside class="summary" aria-labelledby="sh"><h2 class="hf" id="sh">Your order</h2><div id="cosummary"></div><p class="note"><a href="/jay-salgado-books/cart/" style="text-decoration:underline">Edit cart</a></p></aside></div></div>
 </main>
 <footer class="ft"><div class="wrap">
 <div><p class="fbrand">JAY SALGADO</p><p class="fmuted">The Philippines Relocation &amp; Marriage Playbook — 60 practical guides for men who want to relocate, find a Filipina wife, build a life, invest, and thrive in the Philippines.</p></div>
@@ -44,5 +83,5 @@
 <div class="ovl" id="ovl"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true"><header><h2 class="hf" id="dt">Your cart</h2><button class="x" type="button" aria-label="Close cart">×</button></header><div class="dbody"></div><div class="dfoot" hidden><div class="row"><span>Subtotal</span><span data-sub></span></div><a class="btn btn-gold" href="/jay-salgado-books/checkout/">Checkout</a><a class="btn btn-line" href="/jay-salgado-books/cart/">View cart</a></div></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/jay-salgado-books/app.js?v=bc2ab6b9" defer></script>
+<script src="/jay-salgado-books/app.js?v=355b7f01" defer></script>
 </body></html>

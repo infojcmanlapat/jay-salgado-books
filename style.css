@@ -310,3 +310,42 @@ h1,h2,h3{line-height:1.15}
  .news{padding:18px 16px}
  .nform{flex-wrap:wrap}.nform .btn{width:100%}
 }
+
+/* ---- checkout payment (copied flow from strshop, Jay Salgado navy/gold) ---- */
+.paylead{margin:0 0 14px}
+.paymethods{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.paymethod{height:42px;padding:0 18px;border:1.5px solid #c9d0df;border-radius:999px;background:#fff;font:inherit;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer}
+.paymethod:hover{border-color:var(--navy)}
+.paymethod[aria-selected="true"]{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.paymethod:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.paygrid{display:grid;gap:16px}
+.qrwrap{max-width:280px}
+.pay-qr{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;display:block}
+.qr-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.save-qr{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;text-decoration:underline;color:var(--navy)}
+.open-pay{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border-radius:8px;background:#003087;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.open-pay:hover{background:#001c64}
+.open-pay[hidden]{display:none}
+.payrows{display:grid;gap:8px;align-content:start}
+.payrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;padding:6px 0;border-bottom:1px solid var(--line)}
+.payrow strong{color:var(--navy)}
+.payrow .ref{font-variant-numeric:tabular-nums;letter-spacing:.04em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+#coform.paybox{margin-bottom:16px}
+.fld textarea{width:100%;font:inherit;padding:10px;border:1px solid #c9d0df;border-radius:8px;box-sizing:border-box;background:#fff;resize:vertical}
+.fld input[type=file]{width:100%;font:inherit;font-size:14px}
+.slipprev{margin-top:10px}
+.slipprev img{max-width:100%;max-height:240px;width:auto;border-radius:8px;border:1px solid var(--line)}
+.err{color:#b3261e;font-size:13px;margin-top:6px;font-weight:600}
+.ok{color:#1b6b34;font-weight:600;font-size:14px;margin-top:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.giftbox{border:1px solid #eadfb8;border-radius:10px;padding:14px;background:#fffbea;margin:4px 0 14px}
+.giftchk{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;color:var(--navy)}
+.giftchk input{width:20px;height:20px;padding:0;accent-color:var(--navy);flex:none}
+#giftfields{margin-top:12px}
+.pricewarn{background:#fff4cc;border:1px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;font-weight:600;color:var(--navy);margin:4px 0 12px}
+.thanks{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:22px;max-width:640px}
+.thanks strong{display:block;font-size:20px;margin-bottom:8px;color:var(--navy)}
+.thanks p{margin:8px 0}
+.thanks .btn{margin-top:12px}
+#coform .btn{margin-top:4px}
+@media(min-width:640px){.paygrid{grid-template-columns:minmax(200px,260px) 1fr;align-items:start}}

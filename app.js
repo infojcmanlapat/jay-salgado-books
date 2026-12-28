@@ -50,10 +50,142 @@ function paint(){getCatalog().then(function(cat){var ls=linesOf(cat),t=totals(ls
 cp.innerHTML=ls.length?'<ul class="lines">'+ls.map(function(l){return lineHTML(l,true)}).join('')+'</ul><div class="csum"><a href="'+U('/books/')+'">\u2190 Continue shopping</a><div><strong>Subtotal: <span>'+subText(t)+'</span></strong> <a class="btn btn-gold" href="'+U('/checkout/')+'">Checkout</a></div></div>':'<div class="emptycart"><h2 class="hf" style="font-size:28px">Your cart is empty</h2><p>Browse the ebooks and add the ones you want.</p><a class="btn btn-gold" href="'+U('/books/')+'">Browse all books</a></div>'})}
 document.addEventListener('cart:change',paint);paint()}
 
-function initCheckout(cop){var box=document.getElementById('cosummary');if(!box)return;
-function paint(){getCatalog().then(function(cat){var ls=linesOf(cat),t=totals(ls);box.innerHTML=ls.length?'<ul class="lines">'+ls.map(function(l){return lineHTML(l,false)}).join('')+'</ul><div class="row"><span>Total</span><span>'+subText(t)+'</span></div>':'<p>Your cart is empty. <a href="'+U('/books/')+'">Browse all books</a></p>'})}
-document.addEventListener('cart:change',paint);paint();
-var f=document.getElementById('coform');if(f)f.addEventListener('submit',function(e){e.preventDefault()})}
+function orderRef(){
+var k='jaysalgado_order_ref_v1';
+try{var s=sessionStorage.getItem(k);if(s&&/^JS-\d{8}-[A-Z0-9]{4}$/.test(s))return s}catch(e){}
+var day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/-/g,'');
+var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',x='',buf=new Uint8Array(4);
+(window.crypto||window.msCrypto).getRandomValues(buf);
+for(var i=0;i<4;i++)x+=chars[buf[i]%chars.length];
+var r='JS-'+day+'-'+x;
+try{sessionStorage.setItem(k,r)}catch(e){}
+return r}
+function initThanks(){
+try{localStorage.removeItem(KEY);sessionStorage.removeItem('jaysalgado_order_ref_v1')}catch(e){}
+badge();document.dispatchEvent(new CustomEvent('cart:change'))}
+function initCheckout(root){
+var MAX=5*1024*1024,ACCEPT={'image/jpeg':1,'image/png':1,'image/webp':1,'image/gif':1,'image/jpg':1};
+var f=document.getElementById('coform'),msg=document.getElementById('coMsg'),btn=document.getElementById('pay');
+var file=document.getElementById('slip'),prev=document.getElementById('slipprev'),ferr=document.getElementById('sliperr');
+var refEl=document.getElementById('oref'),amtEl=document.getElementById('oamt'),box=document.getElementById('cosummary'),pwarn=document.getElementById('pricewarn');
+var fileOk=false,prevUrl=null,ref=orderRef(),lastT=null,lastLs=[];
+if(refEl)refEl.textContent=ref;
+function currentMethod(){
+var on=document.querySelector('.paymethod[aria-selected="true"]')||document.querySelector('.paymethod');
+if(!on)return{id:'',label:'',qr:'',note:'',download:'',openUrl:'',openLabel:''};
+return{id:on.getAttribute('data-method')||'',label:on.getAttribute('data-label')||on.textContent.trim(),qr:on.getAttribute('data-qr')||'',note:on.getAttribute('data-note')||'',download:on.getAttribute('data-download')||'',openUrl:on.getAttribute('data-open-url')||'',openLabel:on.getAttribute('data-open-label')||''}}
+function applyMethod(b){
+document.querySelectorAll('.paymethod').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+var m=currentMethod(),img=document.getElementById('payqr'),save=document.getElementById('saveqr'),note=document.getElementById('paynote'),hid=document.getElementById('fomethod'),openp=document.getElementById('openpay');
+if(img&&m.qr){img.src=m.qr;img.alt=m.label+' QR code. Scan to pay. '+(m.note||'Transfer fees may apply.')}
+if(save&&m.qr){save.href=m.qr;save.setAttribute('download',m.download||('jay-salgado-'+m.id+'-qr.jpg'))}
+if(note){note.textContent=m.note||'';note.hidden=!m.note}
+if(openp){
+if(m.openUrl){openp.href=m.openUrl;openp.textContent=m.openLabel||('Open in '+m.label);openp.hidden=false}
+else{openp.removeAttribute('href');openp.hidden=true}}
+if(hid)hid.value=m.label}
+document.querySelectorAll('.paymethod').forEach(function(b){b.addEventListener('click',function(){applyMethod(b)})});
+function setErr(t){if(!ferr)return;if(!t){ferr.hidden=true;ferr.textContent='';return}ferr.hidden=false;ferr.textContent=t}
+function digitsPlus(s){return String(s||'').trim().replace(/[\s\-]/g,'')}
+function validEmail(s){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)}
+function emailsMatch(){
+var a=(document.getElementById('em')&&document.getElementById('em').value||'').trim();
+var b=(document.getElementById('em2')&&document.getElementById('em2').value||'').trim();
+return !!a&&!!b&&a.toLowerCase()===b.toLowerCase()}
+function validMobile(raw){
+var s=digitsPlus(raw);
+if(/^09\d{9}$/.test(s))return true;
+if(/^\+\d{7,15}$/.test(s))return true;
+return false}
+function canonicalMobile(raw){
+var s=digitsPlus(raw);
+if(/^09\d{9}$/.test(s))return '+63'+s.slice(1);
+return s}
+function val(id){var e=document.getElementById(id);return(e&&e.value||'').trim()}
+function giftState(){
+var c=document.getElementById('isgift');
+return{on:!!(c&&c.checked),name:val('gnm'),email:val('gem'),message:val('gmsg')}}
+function applyGift(){
+var c=document.getElementById('isgift'),gb=document.getElementById('giftfields');
+if(!c||!gb)return;
+var on=c.checked;gb.hidden=!on;
+['gnm','gem','gmsg'].forEach(function(id){var e=document.getElementById(id);if(e){e.disabled=!on;if(id!=='gmsg')e.required=on}})}
+var giftChk=document.getElementById('isgift');
+if(giftChk)giftChk.addEventListener('change',function(){applyGift();checkReady()});
+applyGift();
+function checkReady(){
+if(!f||!btn)return false;
+var nm=val('nm'),em=val('em'),em2=val('em2'),mob=val('mob');
+var emOk=validEmail(em),match=emailsMatch(),mobOk=validMobile(mob);
+var em2err=document.getElementById('em2err');
+if(em2err)em2err.hidden=!(em2&&!match);
+var moberr=document.getElementById('moberr');
+if(moberr){
+if(mob&&!mobOk){moberr.hidden=false;moberr.textContent='Enter a Philippine number (09\u2026 or +63 9\u2026) or an international number starting with +.'}
+else{moberr.hidden=true;moberr.textContent=''}}
+var cartOk=lastLs.length>0&&!!lastT&&!lastT.tba;
+if(pwarn)pwarn.hidden=!(lastLs.length>0&&lastT&&lastT.tba);
+var g=giftState(),gerr=document.getElementById('gemerr');
+if(gerr)gerr.hidden=!(g.on&&g.email&&!validEmail(g.email));
+var giftOk=!g.on||(g.name.length>1&&validEmail(g.email));
+var ok=cartOk&&nm.length>1&&emOk&&match&&mobOk&&fileOk&&giftOk;
+btn.disabled=!ok;return ok}
+function itemsText(ls,t,rf,buyer){
+var lines=ls.map(function(l){
+var unit=l.b.price_php==null?'Price coming soon':peso(l.b.price_php);
+var lineTot=l.b.price_php==null?'\u2014':peso(l.b.price_php*l.qty);
+return l.qty+' \u00d7 '+l.b.title+' \u2014 '+lineTot+(l.qty>1?' ('+unit+' each)':'')});
+buyer=buyer||{};
+var head=[];
+if(buyer.name)head.push('Buyer name: '+buyer.name);
+if(buyer.email)head.push('Email: '+buyer.email);
+if(buyer.mobile)head.push('Mobile: '+buyer.mobile);
+if(buyer.gift&&buyer.gift.on){head.push('GIFT ORDER: Yes');head.push('Gift for: '+buyer.gift.name+' <'+buyer.gift.email+'>, from '+(buyer.name||'the buyer'));if(buyer.gift.message)head.push('Gift message: '+buyer.gift.message)}
+head.push('Payment method: '+currentMethod().label);
+head.push('Reference: '+rf);
+head.push('');
+head.push('Order:');
+return head.concat(lines,['Total: '+subText(t)]).join('\n')}
+function paint(){
+getCatalog().then(function(cat){
+var ls=linesOf(cat),t=totals(ls);lastLs=ls;lastT=t;
+if(amtEl)amtEl.textContent=ls.length?subText(t):'\u2014';
+if(!ls.length){root.innerHTML='<div class="emptycart"><h2 class="hf" style="font-size:28px">Your cart is empty</h2><p>Add a book before you check out.</p><a class="btn btn-gold" href="'+U('/books/')+'">Browse all books</a></div>';return}
+if(box)box.innerHTML='<ul class="lines">'+ls.map(function(l){return lineHTML(l,false)}).join('')+'</ul><div class="row"><span>Total</span><span>'+subText(t)+'</span></div>'+(t.tba?'<p class="note">Some prices are still to be announced ("Price coming soon"), so this order cannot be completed yet.</p>':'');
+checkReady()})}
+function onFile(){
+fileOk=false;if(prevUrl){URL.revokeObjectURL(prevUrl);prevUrl=null}
+if(prev){prev.hidden=true;prev.innerHTML=''}
+var fl=file.files&&file.files[0];
+if(!fl){setErr('');checkReady();return}
+var typ=(fl.type||'').toLowerCase(),name=(fl.name||'').toLowerCase(),byExt=/\.(jpe?g|png|webp|gif)$/.test(name);
+if(!(ACCEPT[typ]||(!typ&&byExt))){setErr('Please upload an image file (JPG, PNG or WebP).');file.value='';checkReady();return}
+if(fl.size>MAX){setErr('That image is too large. Please use a file of 5 MB or less.');file.value='';checkReady();return}
+setErr('');fileOk=true;prevUrl=URL.createObjectURL(fl);
+if(prev){prev.hidden=false;prev.innerHTML='<img src="'+prevUrl+'" alt="Preview of your payment screenshot">'}
+checkReady()}
+if(file)file.addEventListener('change',onFile);
+if(f){
+f.addEventListener('input',checkReady);
+f.addEventListener('change',checkReady);
+f.addEventListener('submit',function(e){
+e.preventDefault();
+if(!checkReady()){if(f.reportValidity)f.reportValidity();return}
+var buyerName=val('nm'),buyerEmail=val('em'),buyerMobile=canonicalMobile(val('mob'));
+document.getElementById('em').value=buyerEmail;
+document.getElementById('mob').value=buyerMobile;
+if(document.getElementById('foref'))document.getElementById('foref').value=ref;
+if(document.getElementById('fotot'))document.getElementById('fotot').value=subText(lastT);
+if(document.getElementById('foitems'))document.getElementById('foitems').value=itemsText(lastLs,lastT,ref,{name:buyerName,email:buyerEmail,mobile:buyerMobile,gift:giftState()});
+if(document.getElementById('fomethod'))document.getElementById('fomethod').value=currentMethod().label;
+var mock=!!window.__JS_MOCK_SUBMIT__||f.getAttribute('data-mock')==='1';
+if(mock){
+if(msg){msg.hidden=false;msg.textContent='Order ready (test). Nothing was sent.'}
+document.dispatchEvent(new CustomEvent('checkout:mocksubmit',{detail:{ref:ref,total:subText(lastT),method:currentMethod().label,email:buyerEmail,mobile:buyerMobile,name:buyerName}}));
+location.href=U('/checkout/thanks/');return}
+btn.disabled=true;btn.textContent='Sending\u2026';
+f.submit()})}
+document.addEventListener('cart:change',paint);paint()}
 
 function initNewsletter(){var f=document.getElementById('newsform');if(!f)return;var msg=document.getElementById('newsmsg');
 f.addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('nemail');
@@ -70,6 +202,7 @@ var mb=document.getElementById('menubtn'),mn=document.getElementById('mnav');if(
 var grid=document.getElementById('grid');if(grid&&document.querySelector('.tools'))initCatalog(grid);
 var cp=document.getElementById('cartpage');if(cp)initCart(cp);
 var cop=document.getElementById('checkoutpage');if(cop)initCheckout(cop);
+var th=document.getElementById('thankspage');if(th)initThanks();
 initNewsletter();
 });
 })();
