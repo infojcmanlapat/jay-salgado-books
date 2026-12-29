@@ -1,6 +1,6 @@
 {
-  "base_path": "/jay-salgado-books",
-  "newsletter_endpoint": "",
+  "base_path": "",
+  "newsletter_endpoint": "https://jay-salgado-orders.netlify.app/",
   "form_endpoint": "https://jay-salgado-orders.netlify.app/",
   "order_email": ""
 }

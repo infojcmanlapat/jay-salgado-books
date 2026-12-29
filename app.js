@@ -52,12 +52,12 @@ document.addEventListener('cart:change',paint);paint()}
 
 function orderRef(){
 var k='jaysalgado_order_ref_v1';
-try{var s=sessionStorage.getItem(k);if(s&&/^JS-\d{8}-[A-Z0-9]{4}$/.test(s))return s}catch(e){}
+try{var s=sessionStorage.getItem(k);if(s&&/^AG-\d{8}-[A-Z0-9]{4}$/.test(s))return s}catch(e){}
 var day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/-/g,'');
 var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',x='',buf=new Uint8Array(4);
 (window.crypto||window.msCrypto).getRandomValues(buf);
 for(var i=0;i<4;i++)x+=chars[buf[i]%chars.length];
-var r='JS-'+day+'-'+x;
+var r='AG-'+day+'-'+x;
 try{sessionStorage.setItem(k,r)}catch(e){}
 return r}
 function initThanks(){
@@ -78,7 +78,7 @@ function applyMethod(b){
 document.querySelectorAll('.paymethod').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
 var m=currentMethod(),img=document.getElementById('payqr'),save=document.getElementById('saveqr'),note=document.getElementById('paynote'),hid=document.getElementById('fomethod'),openp=document.getElementById('openpay');
 if(img&&m.qr){img.src=m.qr;img.alt=m.label+' QR code. Scan to pay. '+(m.note||'Transfer fees may apply.')}
-if(save&&m.qr){save.href=m.qr;save.setAttribute('download',m.download||('jay-salgado-'+m.id+'-qr.jpg'))}
+if(save&&m.qr){save.href=m.qr;save.setAttribute('download',m.download||('afam-guide-'+m.id+'-qr.jpg'))}
 if(note){note.textContent=m.note||'';note.hidden=!m.note}
 if(openp){
 if(m.openUrl){openp.href=m.openUrl;openp.textContent=m.openLabel||('Open in '+m.label);openp.hidden=false}
@@ -188,11 +188,13 @@ f.submit()})}
 document.addEventListener('cart:change',paint);paint()}
 
 function initNewsletter(){var f=document.getElementById('newsform');if(!f)return;var msg=document.getElementById('newsmsg');
-f.addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('nemail');
-if(!em.value||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){msg.textContent='Please enter a valid email address.';em.focus();return}
-fetch(U('/data/site.json')).then(function(r){return r.json()}).catch(function(){return {}}).then(function(s){
-if(s&&s.newsletter_endpoint){return fetch(s.newsletter_endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:em.value})}).then(function(){msg.textContent='Thanks for subscribing!';f.reset()})}
-msg.textContent='Thanks! Newsletter signup opens soon.';f.reset()})})}
+f.addEventListener('submit',function(e){var em=document.getElementById('nemail');
+if(!em.value||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){e.preventDefault();msg.textContent='Please enter a valid email address.';em.focus();return}
+var fr=document.getElementById('newsframe');if(!fr)return;
+e.preventDefault();var btn=f.querySelector('button[type=submit]');if(btn)btn.disabled=true;msg.textContent='Subscribing\u2026';
+var done=false;fr.onload=function(){if(done)return;done=true;msg.textContent='Thanks for subscribing!';f.reset();if(btn)btn.disabled=false};
+f.submit()})}
+if(location.search.indexOf('subscribed=1')>=0){var m0=document.getElementById('newsmsg');if(m0)m0.textContent='Thanks for subscribing!'}
 
 document.addEventListener('DOMContentLoaded',function(){
 drawer=document.getElementById('drawer');ovl=document.getElementById('ovl');badge();
