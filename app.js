@@ -3,22 +3,23 @@
 var BASE=(document.documentElement.getAttribute('data-base')||'').replace(/\/$/,'');
 function U(p){return (p&&p.charAt(0)==='/'&&p.charAt(1)!=='/')?BASE+p:p}
 var KEY='jaysalgado_cart_v1', CATALOG=null, CATP=null;
-var peso=function(n){n=Math.round(n*100)/100;return '\u20B1'+n.toLocaleString('en-PH',Number.isInteger(n)?{maximumFractionDigits:0}:{minimumFractionDigits:2,maximumFractionDigits:2})};
+var peso=function(n){n=Math.round(n*100)/100;return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function usdTotal(t){return subText(t)+(t&&!t.tba?' USD':'')}
 function load(){try{var c=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(c)?c.filter(function(x){return x&&x.id&&x.qty>0}):[]}catch(e){return []}}
 function save(c){try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}badge();document.dispatchEvent(new CustomEvent('cart:change'))}
-function getCatalog(){if(CATALOG)return Promise.resolve(CATALOG);if(!CATP)CATP=fetch(U('/data/catalog.json')).then(function(r){return r.json()}).then(function(j){CATALOG={};j.forEach(function(b){CATALOG[b.id]=b});return CATALOG});return CATP}
+function getCatalog(){if(CATALOG)return Promise.resolve(CATALOG);if(!CATP)CATP=fetch(U('/data/catalog.json'),{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){CATALOG={};j.forEach(function(b){CATALOG[b.id]=b});return CATALOG});return CATP}
 function count(){return load().reduce(function(a,x){return a+x.qty},0)}
 function badge(){var n=count();document.querySelectorAll('[data-cartcount]').forEach(function(e){e.textContent=n;e.dataset.n=n});document.querySelectorAll('[data-cartbtn]').forEach(function(b){b.setAttribute('aria-label','Cart, '+n+(n===1?' item':' items'))})}
 function add(id,q){var c=load(),f=c.find(function(x){return x.id===id});if(f)f.qty+=q||1;else c.push({id:id,qty:q||1});save(c)}
 function setQty(id,q){var c=load();c.forEach(function(x){if(x.id===id)x.qty=q});save(c.filter(function(x){return x.qty>0}))}
-function totals(lines){var sub=0,tba=false,n=0;lines.forEach(function(l){n+=l.qty;if(l.b.price_php==null)tba=true;else sub+=Math.round(l.b.price_php*100)*l.qty});return{sub:sub/100,tba:tba,n:n}}
+function totals(lines){var sub=0,tba=false,n=0;lines.forEach(function(l){n+=l.qty;if(l.b.price_usd==null)tba=true;else sub+=Math.round(l.b.price_usd*100)*l.qty});return{sub:sub/100,tba:tba,n:n}}
 function subText(t){if(!t.n)return peso(0);if(t.tba)return t.sub?peso(t.sub)+' + price coming soon':'Price coming soon';return peso(t.sub)}
 function linesOf(cat){return load().map(function(x){return{b:cat[x.id],qty:x.qty}}).filter(function(l){return l.b})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function itemHref(b){return b.slug?U('/book/'+b.slug+'/'):(b.link||U('/books/'))}
 function thumb(b){return b.cover?'<img src="'+(function(c){var i=c.indexOf('?');return i<0?c+'-s.jpg':c.slice(0,i)+'-s.jpg'+c.slice(i)})(b.cover)+'" width="64" height="102" alt="Cover of '+esc(b.title)+'" loading="lazy">':'<span class="nothumb" aria-hidden="true" style="display:flex;width:64px;height:86px;align-items:center;justify-content:center;background:#001449;color:#F5C518;border-radius:4px;font-weight:800;font-size:12px;text-align:center">'+(b.kind==='vault'?'60-BOOK<br>VAULT':'BUNDLE')+'</span>'}
-function lineHTML(l,withCtl){var b=l.b,p=b.price_php==null?'Price coming soon':peso(b.price_php*l.qty);
-return '<li class="line"><a href="'+itemHref(b)+'">'+thumb(b)+'</a><div><h3><a href="'+itemHref(b)+'">'+esc(b.title)+'</a></h3><p class="meta">'+(b.kind==='book'?'PDF ebook':(b.kind==='vault'?'Complete collection':'Pillar bundle'))+' \u00B7 '+(b.price_php==null?'Price coming soon':peso(b.price_php)+' each')+'</p>'+
+function lineHTML(l,withCtl){var b=l.b,p=b.price_usd==null?'Price coming soon':peso(Math.round(b.price_usd*100)*l.qty/100);
+return '<li class="line"><a href="'+itemHref(b)+'">'+thumb(b)+'</a><div><h3><a href="'+itemHref(b)+'">'+esc(b.title)+'</a></h3><p class="meta">'+(b.kind==='book'?'PDF ebook':(b.kind==='vault'?'Complete collection':'Pillar bundle'))+' \u00B7 '+(b.price_usd==null?'Price coming soon':peso(b.price_usd)+' each'+(b.regular_price_usd!=null?' | Launch Price (regular <del>'+peso(b.regular_price_usd)+'</del>)':''))+'</p>'+
 (withCtl?'<div class="lrow"><div class="qty" role="group" aria-label="Quantity for '+esc(b.title)+'"><button type="button" data-dec="'+b.id+'" aria-label="Decrease quantity">\u2212</button><span aria-live="polite">'+l.qty+'</span><button type="button" data-inc="'+b.id+'" aria-label="Increase quantity">+</button></div><strong>'+p+'</strong><button type="button" class="rm" data-rm="'+b.id+'">Remove</button></div>':'<div class="lrow"><span class="meta">Qty '+l.qty+'</span><strong>'+p+'</strong></div>')+'</div></li>'}
 function bindCtl(root){root.addEventListener('click',function(e){var t=e.target.closest('[data-inc],[data-dec],[data-rm]');if(!t)return;var id=+(t.dataset.inc||t.dataset.dec||t.dataset.rm),cur=(load().find(function(x){return x.id===id})||{}).qty||0;
 if(t.dataset.inc)setQty(id,cur+1);else if(t.dataset.dec)setQty(id,cur-1);else setQty(id,0)})}
@@ -132,9 +133,9 @@ var ok=cartOk&&nm.length>1&&emOk&&match&&mobOk&&fileOk&&giftOk;
 btn.disabled=!ok;return ok}
 function itemsText(ls,t,rf,buyer){
 var lines=ls.map(function(l){
-var unit=l.b.price_php==null?'Price coming soon':peso(l.b.price_php);
-var lineTot=l.b.price_php==null?'\u2014':peso(l.b.price_php*l.qty);
-return l.qty+' \u00d7 '+l.b.title+' \u2014 '+lineTot+(l.qty>1?' ('+unit+' each)':'')});
+var unit=l.b.price_usd==null?'Price coming soon':peso(l.b.price_usd);
+var lineTot=l.b.price_usd==null?'\u2014':peso(Math.round(l.b.price_usd*100)*l.qty/100);
+return l.qty+' \u00d7 '+l.b.title+' \u2014 '+lineTot+(l.qty>1?' ('+unit+' each)':'')+(l.b.regular_price_usd!=null?' [launch price; regular '+peso(l.b.regular_price_usd)+']':'')});
 buyer=buyer||{};
 var head=[];
 if(buyer.name)head.push('Buyer name: '+buyer.name);
@@ -145,13 +146,13 @@ head.push('Payment method: '+currentMethod().label);
 head.push('Reference: '+rf);
 head.push('');
 head.push('Order:');
-return head.concat(lines,['Total: '+subText(t)]).join('\n')}
+return head.concat(lines,['Total: '+usdTotal(t)]).join('\n')}
 function paint(){
 getCatalog().then(function(cat){
 var ls=linesOf(cat),t=totals(ls);lastLs=ls;lastT=t;
-if(amtEl)amtEl.textContent=ls.length?subText(t):'\u2014';
+if(amtEl)amtEl.textContent=ls.length?usdTotal(t):'\u2014';
 if(!ls.length){root.innerHTML='<div class="emptycart"><h2 class="hf" style="font-size:28px">Your cart is empty</h2><p>Add a book before you check out.</p><a class="btn btn-gold" href="'+U('/books/')+'">Browse all books</a></div>';return}
-if(box)box.innerHTML='<ul class="lines">'+ls.map(function(l){return lineHTML(l,false)}).join('')+'</ul><div class="row"><span>Total</span><span>'+subText(t)+'</span></div>'+(t.tba?'<p class="note">Some prices are still to be announced ("Price coming soon"), so this order cannot be completed yet.</p>':'');
+if(box)box.innerHTML='<ul class="lines">'+ls.map(function(l){return lineHTML(l,false)}).join('')+'</ul><div class="row"><span>Total</span><span>'+usdTotal(t)+'</span></div>'+(t.tba?'<p class="note">Some prices are still to be announced ("Price coming soon"), so this order cannot be completed yet.</p>':'');
 checkReady()})}
 function onFile(){
 fileOk=false;if(prevUrl){URL.revokeObjectURL(prevUrl);prevUrl=null}
@@ -175,13 +176,13 @@ var buyerName=val('nm'),buyerEmail=val('em'),buyerMobile=canonicalMobile(val('mo
 document.getElementById('em').value=buyerEmail;
 document.getElementById('mob').value=buyerMobile;
 if(document.getElementById('foref'))document.getElementById('foref').value=ref;
-if(document.getElementById('fotot'))document.getElementById('fotot').value=subText(lastT);
+if(document.getElementById('fotot'))document.getElementById('fotot').value=usdTotal(lastT);
 if(document.getElementById('foitems'))document.getElementById('foitems').value=itemsText(lastLs,lastT,ref,{name:buyerName,email:buyerEmail,mobile:buyerMobile,gift:giftState()});
 if(document.getElementById('fomethod'))document.getElementById('fomethod').value=currentMethod().label;
 var mock=!!window.__JS_MOCK_SUBMIT__||f.getAttribute('data-mock')==='1';
 if(mock){
 if(msg){msg.hidden=false;msg.textContent='Order ready (test). Nothing was sent.'}
-document.dispatchEvent(new CustomEvent('checkout:mocksubmit',{detail:{ref:ref,total:subText(lastT),method:currentMethod().label,email:buyerEmail,mobile:buyerMobile,name:buyerName}}));
+document.dispatchEvent(new CustomEvent('checkout:mocksubmit',{detail:{ref:ref,total:usdTotal(lastT),method:currentMethod().label,email:buyerEmail,mobile:buyerMobile,name:buyerName}}));
 location.href=U('/checkout/thanks/');return}
 btn.disabled=true;btn.textContent='Sending\u2026';
 f.submit()})}

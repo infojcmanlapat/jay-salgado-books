@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#17212d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Montserrat-ExtraBoldItalic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=407874f1">
+<link rel="stylesheet" href="/style.css?v=2dfb92d4">
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
@@ -32,14 +32,14 @@
 <section class="paybox" aria-labelledby="payh">
 <h2 class="hf" id="payh">Pay by QR</h2>
 <p class="paylead">Pay by QR (GCash, Maya, BPI or PayPal). Scan the code with your chosen app and send the exact amount. If you are paying on this phone, save the QR first, then upload it in your app, or tap Open in PayPal.</p>
-<div class="paymethods" role="tablist" aria-label="Payment method"><button type="button" class="paymethod" role="tab" id="tab-gcash" aria-selected="true" aria-controls="payqr" data-method="gcash" data-label="GCash" data-qr="/img/gcash-qr.jpg" data-note="Transfer fees may apply." data-download="afam-guide-gcash-qr.jpg" data-open-url="" data-open-label="">GCash</button><button type="button" class="paymethod" role="tab" id="tab-maya" aria-selected="false" aria-controls="payqr" data-method="maya" data-label="Maya" data-qr="/img/maya-qr.jpg" data-note="Transfer fees may apply." data-download="afam-guide-maya-qr.jpg" data-open-url="" data-open-label="">Maya</button><button type="button" class="paymethod" role="tab" id="tab-bpi" aria-selected="false" aria-controls="payqr" data-method="bpi" data-label="BPI" data-qr="/img/bpi-qr.png" data-note="Transfer fees may apply." data-download="afam-guide-bpi-qr.png" data-open-url="" data-open-label="">BPI</button><button type="button" class="paymethod" role="tab" id="tab-paypal" aria-selected="false" aria-controls="payqr" data-method="paypal" data-label="PayPal" data-qr="/img/paypal-qr.png" data-note="Scan with the PayPal app. Good for buyers outside the Philippines." data-download="afam-guide-paypal-qr.png" data-open-url="https://www.paypal.com/qrcodes/p2pqrc/JNJULPV8A9B8J" data-open-label="Open in PayPal">PayPal</button></div>
+<div class="paymethods" role="tablist" aria-label="Payment method"><button type="button" class="paymethod" role="tab" id="tab-gcash" aria-selected="true" aria-controls="payqr" data-method="gcash" data-label="GCash" data-qr="/img/gcash-qr.jpg" data-note="Send the peso equivalent of the USD total at the current exchange rate. Transfer fees may apply." data-download="afam-guide-gcash-qr.jpg" data-open-url="" data-open-label="">GCash</button><button type="button" class="paymethod" role="tab" id="tab-maya" aria-selected="false" aria-controls="payqr" data-method="maya" data-label="Maya" data-qr="/img/maya-qr.jpg" data-note="Send the peso equivalent of the USD total at the current exchange rate. Transfer fees may apply." data-download="afam-guide-maya-qr.jpg" data-open-url="" data-open-label="">Maya</button><button type="button" class="paymethod" role="tab" id="tab-bpi" aria-selected="false" aria-controls="payqr" data-method="bpi" data-label="BPI" data-qr="/img/bpi-qr.png" data-note="Send the peso equivalent of the USD total at the current exchange rate. Transfer fees may apply." data-download="afam-guide-bpi-qr.png" data-open-url="" data-open-label="">BPI</button><button type="button" class="paymethod" role="tab" id="tab-paypal" aria-selected="false" aria-controls="payqr" data-method="paypal" data-label="PayPal" data-qr="/img/paypal-qr.png" data-note="Scan with the PayPal app. Good for buyers outside the Philippines." data-download="afam-guide-paypal-qr.png" data-open-url="https://www.paypal.com/qrcodes/p2pqrc/JNJULPV8A9B8J" data-open-label="Open in PayPal">PayPal</button></div>
 <div class="paygrid">
-<div class="qrwrap"><img class="pay-qr" id="payqr" src="/img/gcash-qr.jpg" alt="GCash QR code. Scan to pay. Transfer fees may apply." width="1032" height="1865"><div class="qr-actions"><a class="save-qr" id="saveqr" href="/img/gcash-qr.jpg" download="afam-guide-gcash-qr.jpg">Save QR</a><a class="open-pay" id="openpay" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in PayPal</a></div></div>
+<div class="qrwrap"><img class="pay-qr" id="payqr" src="/img/gcash-qr.jpg" alt="GCash QR code. Scan to pay. Send the peso equivalent of the USD total at the current exchange rate. Transfer fees may apply." width="1032" height="1865"><div class="qr-actions"><a class="save-qr" id="saveqr" href="/img/gcash-qr.jpg" download="afam-guide-gcash-qr.jpg">Save QR</a><a class="open-pay" id="openpay" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in PayPal</a></div></div>
 <div class="payrows">
 <div class="payrow"><span>Amount to send</span><strong id="oamt">—</strong></div>
 <div class="payrow"><span>Order reference</span><strong class="ref" id="oref">—</strong></div>
 <p class="note">If you can, put the order reference in the payment note so we can match your payment.</p>
-<p class="note" id="paynote">Transfer fees may apply.</p>
+<p class="note" id="paynote">Send the peso equivalent of the USD total at the current exchange rate. Transfer fees may apply.</p>
 </div></div>
 </section>
 <form class="paybox" id="coform" method="POST" action="https://jay-salgado-orders.netlify.app/" enctype="multipart/form-data" autocomplete="on">
@@ -86,5 +86,5 @@
 <div class="ovl" id="ovl"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true"><header><h2 class="hf" id="dt">Your cart</h2><button class="x" type="button" aria-label="Close cart">×</button></header><div class="dbody"></div><div class="dfoot" hidden><div class="row"><span>Subtotal</span><span data-sub></span></div><a class="btn btn-gold" href="/checkout/">Checkout</a><a class="btn btn-line" href="/cart/">View cart</a></div></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/app.js?v=fe43515d" defer></script>
+<script src="/app.js?v=6e4aa410" defer></script>
 </body></html>

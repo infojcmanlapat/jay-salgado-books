@@ -522,3 +522,8 @@ a{color:var(--navy)}
 
 @media (max-width:760px){.pillarband .sec{white-space:normal}}
 .newsframe{position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none}
+
+/* USD launch pricing */
+.price-old{color:#6b7280;font-weight:500;font-size:.8em;margin-left:6px}
+.launch-label{display:inline-block;background:var(--gold);color:#17212d;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;line-height:1.5;vertical-align:middle;letter-spacing:.2px}
+.vprice .price-old{font-size:20px}
