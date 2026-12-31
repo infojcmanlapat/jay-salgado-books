@@ -344,6 +344,7 @@ h1,h2,h3{line-height:1.15}
 #giftfields{margin-top:12px}
 .pricewarn{background:#fff4cc;border:1px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;font-weight:600;color:var(--navy);margin:4px 0 12px}
 .thanks{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:22px;max-width:640px}
+#thankspage>.thanks{margin-top:20px}
 .thanks strong{display:block;font-size:20px;margin-bottom:8px;color:var(--navy)}
 .thanks p{margin:8px 0}
 .thanks .btn{margin-top:12px}
